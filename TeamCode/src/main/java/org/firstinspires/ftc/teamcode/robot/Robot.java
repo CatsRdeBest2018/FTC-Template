@@ -1,14 +1,12 @@
 package org.firstinspires.ftc.teamcode.robot;
 
+import static com.pedropathing.ivy.commands.Commands.*;
+import static com.pedropathing.ivy.pedro.PedroCommands.*;
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 import static com.pedropathing.api.Paths.line;
-import static com.pedropathing.ivy.commands.Commands.lazy;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
-import com.pedropathing.ivy.CommandBuilder;
-import com.pedropathing.ivy.behaviors.EndCondition;
-import com.pedropathing.ivy.pedro.PedroCommands;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -105,20 +103,11 @@ public class Robot {
         }
 
         public Command followPath(Path path) {
-            return stopOnInterrupt(PedroCommands.follow(follower, path).requiring(follower));
+            return follow(follower, path).requiring(follower);
         }
 
         public Command holdPosition(Pose destination) {
-            return stopOnInterrupt(PedroCommands.hold(follower, destination).requiring(follower));
-        }
-
-        private CommandBuilder stopOnInterrupt(CommandBuilder command) {
-            return command.setEnd(reason -> {
-                if (reason != EndCondition.NATURALLY) {
-                    follower.stop();
-                    follower.drivetrain.stop();
-                }
-            });
+            return hold(follower, destination).requiring(follower);
         }
     }
 }
